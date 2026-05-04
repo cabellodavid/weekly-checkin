@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weekly Tech Check-In | Innovation Team</title>
+    <meta name="description" content="Internal tool for tracking weekly status updates and emerging tech evaluations">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-20 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between py-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-lg flex items-center justify-center text-white font-bold shadow-md">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                    </div>
+                    <div>
+                        <h1 class="text-lg sm:text-xl font-bold text-slate-900 leading-tight">Weekly Tech Check-In</h1>
+                        <p class="text-xs sm:text-sm text-slate-500">Innovation Team · Status & Tech Evaluations</p>
+                    </div>
+                </div>
+                <div id="status-indicator" class="flex items-center gap-2 text-xs sm:text-sm bg-slate-100 px-3 py-1.5 rounded-full">
+                    <span id="status-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                    <span id="status-text" class="text-slate-700 font-medium">Local Mode</span>
+                </div>
+            </div>
+            <!-- Tabs -->
+            <nav class="flex gap-1 sm:gap-6 -mb-px">
+                <button onclick="showTab('form')" id="tab-form" class="tab-btn active px-3 sm:px-1 pb-3 border-b-2 border-indigo-600 text-indigo-600 font-semibold text-sm transition-colors">
+                    <span class="inline-flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                        Submit Check-In
+                    </span>
+                </button>
+                <button onclick="showTab('dashboard')" id="tab-dashboard" class="tab-btn px-3 sm:px-1 pb-3 border-b-2 border-transparent text-slate-500 hover:text-slate-700 font-semibold text-sm transition-colors">
+                    <span class="inline-flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+                        Dashboard
+                        <span id="entry-count" class="ml-1 px-2 py-0.5 bg-slate-100 text-slate-700 rounded-full text-xs font-bold">0</span>
+                    </span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- Form View -->
+        <section id="view-form" class="view animate-fadeIn">
+            <div class="max-w-3xl mx-auto">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-slate-900">Submit Your Weekly Update</h2>
+                    <p class="text-slate-600 mt-1">Share what you accomplished, what's next, and any tech you explored.</p>
+                </div>
+
+                <form id="checkin-form" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+
+                    <!-- Section: Personal Info -->
+                    <div class="p-6 border-b border-slate-100">
+                        <h3 class="text-sm font-bold text-slate-500 uppercase tracking-wider mb-4">Your Info</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-slate-700 mb-1.5">Your Name <span class="text-red-500">*</span></label>
+                                <input type="text" id="name" name="name" required class="form-input" placeholder="Jane Doe">
+                            </div>
+                            <div>
+                                <label for="team" class="block text-sm font-medium text-slate-700 mb-1.5">Team / Department <span class="text-red-500">*</span></label>
+                                <input type="text" id="team" name="team" required list="team-list" class="form-input" placeholder="e.g., Innovation, Engineering">
+                                <datalist id="team-list">
+                                    <option value="Innovation">
+                                    <option value="Engineering">
+                                    <option value="Product">
+                                    <option value="Data Science">
+                                    <option value="Design">
+                                    <option value="Marketing">
+                                    <option value="Operations">
+                                    <option value="Research">
+                                </datalist>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label for="weekOf" class="block text-sm font-medium text-slate-700 mb-1.5">Week Of <span class="text-red-500">*</span></label>
+                                <input type="date" id="weekOf" name="weekOf" required class="form-input">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section: Status Updates -->
+                    <div class="p-6 border-b border-slate-100">
+                        <h3 class="text-sm font-bold text-slate-500 uppercase tracking-wider mb-4">Status Updates</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label for="accomplishments" class="block text-sm font-medium text-slate-700 mb-1.5">Weekly Accomplishments <span class="text-red-500">*</span></label>
+                                <textarea id="accomplishments" name="accomplishments" required rows="4" class="form-input" placeholder="What did you complete or make progress on this week?"></textarea>
+                            </div>
+                            <div>
+                                <label for="goals" class="block text-sm font-medium text-slate-700 mb-1.5">Goals for the Upcoming Week <span class="text-red-500">*</span></label>
+                                <textarea id="goals" name="goals" required rows="4" class="form-input" placeholder="What do you plan to focus on next week?"></textarea>
+                            </div>
+                            <div>
+                                <label for="challenges" class="block text-sm font-medium text-slate-700 mb-1.5">Major Challenges / Blockers</label>
+                                <textarea id="challenges" name="challenges" rows="3" class="form-input" placeholder="Any blockers, dependencies, or risks? (Optional)"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section: Tech Evaluations -->
+                    <div class="p-6 border-b border-slate-100">
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <h3 class="text-sm font-bold text-slate-500 uppercase tracking-wider">Tech & Tools Evaluated</h3>
+                                <p class="text-xs text-slate-500 mt-1">Add any AI tools, frameworks, or prototypes you explored.</p>
+                            </div>
+                            <button type="button" onclick="addTechRow()" class="inline-flex items-center gap-1 text-sm font-semibold text-indigo-600 hover:text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-lg transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                                Add Tool
+                            </button>
+                        </div>
+                        <div id="tech-list" class="space-y-3">
+                            <!-- Tech rows added by JS -->
+                        </div>
+                        <div id="tech-empty" class="text-center py-6 text-sm text-slate-400 border-2 border-dashed border-slate-200 rounded-xl">
+                            No tech entries yet. Click "Add Tool" to start.
+                        </div>
+                    </div>
+
+                    <!-- Submit -->
+                    <div class="p-6 bg-slate-50 flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3">
+                        <button type="button" onclick="resetForm()" class="px-5 py-2.5 text-sm font-semibold text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors">
+                            Reset
+                        </button>
+                        <button type="submit" id="submit-btn" class="px-6 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-indigo-600 to-purple-600 rounded-lg hover:from-indigo-700 hover:to-purple-700 shadow-sm hover:shadow-md transition-all inline-flex items-center justify-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                            Submit Check-In
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Dashboard View -->
+        <section id="view-dashboard" class="view hidden animate-fadeIn">
+            <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900">Submissions Dashboard</h2>
+                    <p class="text-slate-600 mt-1">All weekly check-ins and tech evaluations.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="exportData('csv')" class="inline-flex items-center gap-2 px-3.5 py-2 text-sm font-semibold text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors shadow-sm">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        Export CSV
+                    </button>
+                    <button onclick="exportData('json')" class="inline-flex items-center gap-2 px-3.5 py-2 text-sm font-semibold text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors shadow-sm">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        Export JSON
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stat Cards -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
+                <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+                    <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Submissions</p>
+                    <p id="stat-total" class="text-2xl sm:text-3xl font-bold text-slate-900 mt-2">0</p>
+                </div>
+                <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+                    <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">This Week</p>
+                    <p id="stat-week" class="text-2xl sm:text-3xl font-bold text-slate-900 mt-2">0</p>
+                </div>
+                <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+                    <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Tools Evaluated</p>
+                    <p id="stat-tools" class="text-2xl sm:text-3xl font-bold text-slate-900 mt-2">0</p>
+                </div>
+                <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+                    <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Avg Tool Rating</p>
+                    <p id="stat-rating" class="text-2xl sm:text-3xl font-bold text-slate-900 mt-2">—</p>
+                </div>
+            </div>
+
+            <!-- Search/Filter Bar -->
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-3 mb-4 flex flex-col sm:flex-row gap-2">
+                <div class="relative flex-1">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input type="text" id="search" oninput="renderEntries()" placeholder="Search by name, team, tool, or keyword..." class="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                </div>
+                <select id="filter-team" onchange="renderEntries()" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <option value="">All Teams</option>
+                </select>
+                <select id="sort-by" onchange="renderEntries()" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <option value="newest">Newest first</option>
+                    <option value="oldest">Oldest first</option>
+                    <option value="name">By name</option>
+                </select>
+            </div>
+
+            <!-- Entries List -->
+            <div id="entries-container">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="entries-empty" class="hidden bg-white rounded-2xl border-2 border-dashed border-slate-200 p-12 text-center">
+                <div class="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                </div>
+                <h3 class="text-lg font-semibold text-slate-900">No submissions yet</h3>
+                <p class="text-slate-500 mt-1">Submit your first weekly check-in to get started.</p>
+                <button onclick="showTab('form')" class="mt-4 px-5 py-2 text-sm font-semibold text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 transition-colors">
+                    Submit Check-In
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Toast notifications -->
+    <div id="toast-container" class="fixed bottom-4 right-4 z-50 space-y-2"></div>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 mt-12 py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs text-slate-500">
+            Weekly Tech Check-In · Built with vanilla JS + Firebase ·
+            <a href="https://github.com" class="text-indigo-600 hover:underline">View on GitHub</a>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="firebase-config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

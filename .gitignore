@@ -1,0 +1,22 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*~
+
+# Logs
+*.log
+npm-debug.log*
+
+# Local env (if you ever add a build step)
+.env
+.env.local
+
+# Don't ignore firebase-config.js — Firebase Web API keys are safe to publish
+# (they're enforced server-side by Firestore rules). Uncomment the line below
+# only if you'd rather not commit the file.
+# firebase-config.js

@@ -1,0 +1,193 @@
+/* ============================================
+   Weekly Tech Check-In - Custom Styles
+   ============================================ */
+
+* {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---- Form Inputs ---- */
+.form-input {
+    width: 100%;
+    padding: 0.625rem 0.875rem;
+    background-color: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    color: #0f172a;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    font-family: inherit;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+.form-input::placeholder {
+    color: #94a3b8;
+}
+
+textarea.form-input {
+    resize: vertical;
+    min-height: 80px;
+}
+
+/* ---- Tab buttons ---- */
+.tab-btn {
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+}
+
+.tab-btn:focus {
+    outline: none;
+}
+
+/* ---- Tech entry rows ---- */
+.tech-row {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    padding: 1rem;
+    transition: border-color 0.15s;
+}
+
+.tech-row:hover {
+    border-color: #cbd5e1;
+}
+
+/* ---- Star rating ---- */
+.star-rating {
+    display: inline-flex;
+    gap: 2px;
+}
+
+.star-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 2px;
+    color: #cbd5e1;
+    transition: color 0.1s, transform 0.1s;
+}
+
+.star-btn:hover {
+    transform: scale(1.15);
+}
+
+.star-btn.active {
+    color: #f59e0b;
+}
+
+.star-btn svg {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+}
+
+/* Read-only star display */
+.star-display {
+    display: inline-flex;
+    gap: 1px;
+    color: #f59e0b;
+}
+
+.star-display svg {
+    width: 14px;
+    height: 14px;
+    fill: currentColor;
+}
+
+.star-display .empty {
+    color: #e2e8f0;
+}
+
+/* ---- Animations ---- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fadeIn {
+    animation: fadeIn 0.25s ease-out;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slideUp {
+    animation: slideUp 0.2s ease-out;
+}
+
+/* ---- Toast ---- */
+.toast {
+    background: #0f172a;
+    color: white;
+    padding: 0.875rem 1.25rem;
+    border-radius: 0.75rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    min-width: 220px;
+    animation: slideUp 0.25s ease-out;
+}
+
+.toast.success {
+    background: #059669;
+}
+
+.toast.error {
+    background: #dc2626;
+}
+
+/* ---- Entry cards ---- */
+.entry-card {
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.entry-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.06), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+}
+
+/* ---- Expandable section ---- */
+.expand-btn {
+    transition: transform 0.2s;
+}
+
+.expand-btn.open {
+    transform: rotate(180deg);
+}
+
+/* ---- Loading spinner ---- */
+.spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ---- Print styles ---- */
+@media print {
+    header, .no-print { display: none !important; }
+    .entry-card { break-inside: avoid; }
+}
